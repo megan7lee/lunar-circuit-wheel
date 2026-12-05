@@ -47,8 +47,9 @@
       if (missing.length) {
         showError(missing.join('、'));
       } else {
-        const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2985084,"index.wasm":9237427},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+        const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-journey.pck":3286784,"index.wasm":9237427},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
         engine.startGame({
+          mainPack: "index-journey.pck",
           canvas:document.getElementById('canvas'),
           onProgress(current, total) {
             if (total > 0) {
