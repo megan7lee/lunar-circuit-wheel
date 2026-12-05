@@ -9,3 +9,5 @@
 [https://light-and-matter.openai.chatgpt.site/](https://light-and-matter.openai.chatgpt.site/) 參考這個網站 要做成3Ｄ虛擬的樣子
 
 不對我要的不是這樣子 我要的是角色可以在遊戲中移動 移動中遇到任務
+
+每關有 1題

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101831">
-  <meta name="description" content="跟著星光小璃接好電路，點亮月球摩天輪的五十個車廂。">
+  <meta name="description" content="跟著星光小璃解開十道電路任務，點亮月球摩天輪。">
   <title>月球摩天輪挑戰</title>
   <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -47,9 +47,9 @@
       if (missing.length) {
         showError(missing.join('、'));
       } else {
-        const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-journey.pck":3286784,"index.wasm":9237427},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+        const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-ten.pck":3288624,"index.wasm":9237427},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
         engine.startGame({
-          mainPack: "index-journey.pck",
+          mainPack: "index-ten.pck",
           canvas:document.getElementById('canvas'),
           onProgress(current, total) {
             if (total > 0) {
