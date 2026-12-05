@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101831">
+  <meta name="description" content="跟著星光小璃接好電路，點亮月球摩天輪的五十個車廂。">
+  <title>月球摩天輪挑戰</title>
+  <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+  <style>
+    :root { color-scheme: dark; font-family: system-ui,sans-serif; background:#101831; color:#f4f2ff; }
+    body { margin:0; overflow:hidden; }
+    #canvas { display:block; width:100vw; height:100dvh; outline:none; touch-action:none; }
+    #status { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; background:#101831; padding:2rem; text-align:center; }
+    #status[hidden], progress[hidden] { display:none; }
+    h1 { margin:0 0 .8rem; font-size:clamp(1.6rem,6vw,3.4rem); }
+    #message { color:#bac7e7; }
+    .moon { width:3.3rem; aspect-ratio:1; border-radius:50%; margin-bottom:1rem; background:radial-gradient(circle at 33% 36%,#c5aecd 10%,transparent 12%),radial-gradient(circle at 70% 60%,#bc9bcc 13%,transparent 16%),#e5c7e8; }
+    progress { accent-color:#7beac8; width:min(22rem,75vw); height:.8rem; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="月球摩天輪挑戰">請使用支援 WebGL 2 的瀏覽器。</canvas>
+  <main id="status" role="status">
+    <div class="moon" aria-hidden="true"></div>
+    <h1>月球摩天輪挑戰</h1>
+    <p id="message">正在啟動月球摩天輪…</p>
+    <progress id="progress" aria-label="遊戲載入進度"></progress>
+  </main>
+  <script src="index.js"></script>
+  <script>
+    const statusPanel = document.getElementById('status');
+    const progress = document.getElementById('progress');
+    const message = document.getElementById('message');
+    function showError(error) {
+      progress.hidden = true;
+      message.textContent = '無法啟動遊戲。請確認瀏覽器支援 WebGL 2，或重新載入。 ' + error;
+    }
+    if (typeof DecompressionStream === 'undefined') {
+      showError('請更新瀏覽器以支援遊戲壓縮檔。');
+    } else if (typeof Engine === 'undefined') {
+      showError('載入遊戲引擎失敗');
+    } else {
+      const missing = Engine.getMissingFeatures({threads:false});
+      if (missing.length) {
+        showError(missing.join('、'));
+      } else {
+        const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2985084,"index.wasm":9237427},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+        engine.startGame({
+          canvas:document.getElementById('canvas'),
+          onProgress(current, total) {
+            if (total > 0) {
+              progress.max = total;
+              progress.value = current;
+            }
+          }
+        }).then(() => { statusPanel.hidden = true; }).catch(showError);
+      }
+    }
+  </script>
+</body>
+</html>
+
